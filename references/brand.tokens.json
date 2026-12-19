@@ -1,0 +1,65 @@
+{
+  "version": "2.0",
+  "grid": {
+    "width": 1280,
+    "height": 720,
+    "margin": 62,
+    "gutter": 36,
+    "columns": 12,
+    "titleY": 35,
+    "footY": 653
+  },
+  "palette": {
+    "ink": "#092F43",
+    "text": "#203F50",
+    "muted": "#476274",
+    "signal": "#00766F",
+    "paper": "#FFFFFF",
+    "mist": "#EDF4F5",
+    "highlight": "#DBF1EC",
+    "rule": "#CBDADF",
+    "other": "#86A5B5",
+    "night": "#03141D",
+    "light": "#F1F9FA",
+    "mint": "#83E9DC",
+    "watch": "#934306"
+  },
+  "fonts": {
+    "en": "Arial",
+    "zh": "PingFang SC",
+    "zhAlternate": "Noto Sans CJK SC"
+  },
+  "modes": {
+    "corporate": {
+      "cover": 46,
+      "title": 32,
+      "sub": 18,
+      "body": 17,
+      "table": 14.5,
+      "foot": 10.5,
+      "chart": 14,
+      "priority": "大图说明项目，先给临床进度。现场投影，表格一眼能读。"
+    },
+    "scientific": {
+      "cover": 43,
+      "title": 32,
+      "sub": 17,
+      "body": 17,
+      "table": 14,
+      "foot": 10.5,
+      "chart": 14,
+      "priority": "保持坐标和对照，标 n、单位、截点和不确定性，临床与临床前分开。"
+    },
+    "executive": {
+      "cover": 42,
+      "title": 30,
+      "sub": 16,
+      "body": 15,
+      "table": 13.5,
+      "foot": 10,
+      "chart": 13,
+      "priority": "会前阅读可增加资料密度。优先显示偏差、原因、选择与负责人。"
+    }
+  },
+  "basis": "通用示例，可按已有模板、字体和演示场景调整。"
+}
