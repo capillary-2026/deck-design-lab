@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.4.0",
   "grid": {
     "width": 1280,
     "height": 720,
@@ -61,5 +61,150 @@
       "priority": "会前阅读可增加资料密度。优先显示偏差、原因、选择与负责人。"
     }
   },
-  "basis": "通用示例，可按已有模板、字体和演示场景调整。"
+  "basis": "通用示例，可按已有模板、字体和演示场景调整。",
+  "profiles": {
+    "unified": {
+      "scope": "寻济项目，优先遵守当次要求及指定模板。",
+      "grid": {
+        "width": 1280,
+        "height": 720,
+        "margin": 72,
+        "columns": 12,
+        "gutter": 32,
+        "titleY": 32,
+        "subY": 104,
+        "footY": 640,
+        "denseFootY": 624,
+        "twoLineSubY": 152,
+        "step": 8,
+        "pageNumberY": 672
+      },
+      "palette": {
+        "paper": "#FFFFFF",
+        "night": "#0A6E96",
+        "text": "#143441",
+        "onDark": "#FFFFFF",
+        "blue": "#0A6E96",
+        "green": "#5FB49B",
+        "gray": "#7F7F7F",
+        "header": "#CEE2EA",
+        "focus": "#CFE9E1",
+        "rule": "#CCDADF"
+      },
+      "fonts": {
+        "enTitle": "Arial",
+        "enBody": "Arial",
+        "enFallback": "Helvetica Neue",
+        "zh": "PingFang SC",
+        "zhAlternate": "Noto Sans CJK SC"
+      },
+      "pt": {
+        "cover": 32,
+        "title": 30,
+        "sub": 16,
+        "body": 16,
+        "section": 18,
+        "table": 14,
+        "chart": 14,
+        "label": 18,
+        "foot": 10.5,
+        "target": 64
+      },
+      "leads": {
+        "Kimi": [
+          "opening",
+          "divider",
+          "stages",
+          "funding",
+          "decision"
+        ],
+        "DeepSeek": [
+          "thesis",
+          "mechanism",
+          "binding",
+          "drivers"
+        ],
+        "Gemini": [
+          "distribution",
+          "design",
+          "endpoints",
+          "trend",
+          "intervals",
+          "images",
+          "benchmark",
+          "position"
+        ]
+      },
+      "fallback": "host",
+      "logo": {
+        "minHeightPx": 25,
+        "clearSpacePerSide": 0.4,
+        "minPrintWidthMm": 15,
+        "minPrintWidthWithDescriptorMm": 25,
+        "minDpi": 72,
+        "use": "浅底彩稿，深底用官方反白稿。等比，不重绘，不以文字拼标志。"
+      },
+      "spacing": {
+        "bodyLeading": 1.15,
+        "titleTableLeading": 1.0,
+        "beforePx": 0,
+        "afterPx": 8,
+        "sectionGapPx": 24,
+        "captionGapPx": 8,
+        "cellHorizontalPx": 10,
+        "cellVerticalPx": 5
+      }
+    },
+    "r2-warm": {
+      "scope": "寻济科研与投资人材料，继承 unified 的网格基础、标志、分工及间距。",
+      "grid": {
+        "margin": 86,
+        "titleY": 22,
+        "subY": 101,
+        "footY": 646,
+        "pageNumberY": 660
+      },
+      "palette": {
+        "paper": "#F2EDE3",
+        "text": "#172D30",
+        "night": "#11282B",
+        "onDark": "#F2EDE3",
+        "signal": "#145D62",
+        "other": "#819A97",
+        "header": "#E6DECF",
+        "focus": "#DDE7DD",
+        "rule": "#CACDC4"
+      },
+      "fonts": {
+        "enTitle": "Avenir Next",
+        "enBody": "Avenir Next",
+        "enFallback": "Arial",
+        "zh": "PingFang SC",
+        "zhAlternate": "Noto Sans CJK SC"
+      },
+      "pt": {
+        "cover": 46,
+        "title": 28.5,
+        "sub": 16.5,
+        "body": 16.5,
+        "section": 18,
+        "table": 14,
+        "chart": 14,
+        "label": 17,
+        "foot": 11,
+        "target": 60,
+        "caption": 13.5,
+        "figure": 40
+      }
+    }
+  },
+  "typography": {
+    "familiesPerSlide": 1,
+    "textColorsPerSlide": 1,
+    "primaryFamilies": 1,
+    "maxAuxiliaryFamilies": 2,
+    "maxFamiliesPerDeck": 3,
+    "scope": "标题、正文、页脚、表格及图表文字。图形填色和正式标志除外。仅必要时例外，注明页码、对象及理由。",
+    "emphasis": "字重、字号、对齐、留白。统一同级字体字号、行距和段距。"
+  }
 }

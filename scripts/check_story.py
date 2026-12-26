@@ -3,6 +3,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import re, sys, json, io, math, argparse
 from inspect_deck import inspect, xml, rels, R
+from review_rules import cache_values, check_gate, check_name
 
 def squash(v):
     return re.sub(r'\s+', '', str(v)).casefold()
@@ -50,9 +51,21 @@ def check_plan(spec):
             or not isinstance(series,list) or not series):
             errors.append(f'{i} 数据缺口')
             continue
-        for row in series:
-            if not isinstance(row,list) or len(row)!=len(cats) or not all(map(finite,row)):
-                errors.append(f'{i} 数据点与分类不匹配')
+        if any(not isinstance(row,list) or len(row)!=len(cats)
+               or not all(map(finite,row)) for row in series):
+            errors.append(f'{i} 数据点与分类不匹配')
+            continue
+        if 'series_names' in c:
+            names=c['series_names']
+            if (not isinstance(names,list) or len(names)!=len(series)
+                    or not all(map(nonempty,names))
+                    or len({t.strip() for t in names})!=len(names)):
+                errors.append(f'{i} 请逐组给出不同的系列名')
+        if 'rate_gate' in c:
+            try:
+                check_gate(c,s.get('title'))
+            except ValueError as e:
+                errors.append(f'{i} {e}')
     return errors
 
 def worksheet(book,formula):
@@ -70,6 +83,8 @@ def worksheet(book,formula):
         if cell.get('t')=='s': val=strings[int(val)]
         if cell.get('t')=='inlineStr': val=''.join(n.text or '' for n in cell.findall('.//{*}t'))
         values[cell.get('r')]=val
+    if re.fullmatch(r'[A-Z]+[1-9][0-9]*',region):
+        region=region+':'+region
     m=re.fullmatch(r'([A-Z]+)(\d+):([A-Z]+)(\d+)',region)
     if not m: raise ValueError('需人工核查图表公式 '+region)
     a,r,b,s=m.groups()
@@ -88,9 +103,11 @@ def columns(z,part,obj,c):
     if len(series)!=len(c['series']): raise ValueError('系列数量不同')
     with ZipFile(io.BytesIO(z.read(bookpart))) as book:
         for j,ser in enumerate(series):
+            if 'series_names' in c:
+                check_name(ser,c['series_names'][j],lambda f: worksheet(book,f))
             for field,want in [('cat',c['categories']),('val',c['series'][j])]:
                 seq=ser.find('{*}'+field)
-                seen=[pt.findtext('{*}v') for pt in sorted(seq.findall('.//{*}pt'),key=lambda p:int(p.get('idx')))]
+                seen=cache_values(seq,len(want),field)
                 formula=seq.findtext('.//{*}f')
                 for actual in (seen,worksheet(book,formula)):
                     if field=='cat': ok=list(map(squash,actual))==list(map(squash,want))
@@ -130,7 +147,7 @@ if __name__=='__main__':
     p.add_argument('spec',type=Path)
     p.add_argument('deck',type=Path,nargs='?')
     a=p.parse_args()
-    spec=json.loads(a.spec.read_text(encoding='utf-8'))
+    spec=json.loads(a.spec.read_text(encoding='utf-8-sig'))
     result={'errors':check_plan(spec)}
     if not result['errors'] and a.deck:
         result=check_output(spec,a.deck)
